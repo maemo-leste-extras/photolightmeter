@@ -1,3 +1,10 @@
+photolightmeter (2.0.0-3+leste1)  unstable; urgency=low
+
+  * daedalus port.
+
+ -- norayr chilingarian <norayr@arnet.am>  Tue, 04 May 2023 17:24:07 +0400
+
+
 photolightmeter (2.0.0-2+leste1)  unstable; urgency=low
 
   * let me just release 2.0.0-2 with updated creative commons icon.
