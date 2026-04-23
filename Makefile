@@ -1,62 +1,61 @@
-ARCH = $(shell arch)
-ifeq ($(ARCH),armv7l)
-ARCH = arm
+# makefile for maemo-leste / devuan excalibur
+
+ARCH = arm-linux
+
+UNAME_S := $(shell uname -s)
+UNAME_M := $(shell uname -m)
+
+ifeq ($(UNAME_S),Linux)
+	ifeq ($(UNAME_M),x86_64)
+		ARCH := x86_64-linux
+	else ifeq ($(UNAME_M),aarch64)
+		ARCH := aarch64-linux
+	else ifeq ($(UNAME_M),armv7l)
+		ARCH := arm-linux
+	else
+		ARCH := unknown
+	endif
+else
+	ARCH := unknown
 endif
-LCL_PLATFORM = $(ARCH)-linux
-#LAZARUS = "/media/mmc1/noch/src/freepascal/lazarus"
-LAZBUILD = /usr/bin/lazbuild
-LAZVER=2.2.6
-WKSPACE = ${WORKSPACE}
-HOME = ${WORKSPACE}
-export HOME
-PATH = "/usr/bin:/bin:/usr/sbin:/sbin"
-#SETPATH = PATH=/local/fpc-svn/lib/fpc/2.5.1:/local/fpc-svn/bin:$(PATH)
-SETPATH = PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+$(info ARCH is set to $(ARCH))
+
+LAZARUS = /usr/lib/lazarus/4.0
+
+CUSTOM_PATH = /usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH = $(CUSTOM_PATH)
+
 PROJECT = project1.lpr
-OUTFILE = lightmeter
-FPC = /usr/bin/fpc
-#PARAMS = -MObjFPC -Scgi -Cg -O1 -g -Xg -XX -l -vewnhibq -Filib/x86_64-linux -Fu/usr/lib/lazarus/2.0.0/lcl/units/x86_64-linux/gtk2 -Fu/usr/lib/lazarus/2.0.0/lcl/units/x86_64-linux -Fu/usr/lib/lazarus/2.0.0/components/lazutils/lib/x86_64-linux -Fu/usr/lib/lazarus/2.0.0/packager/units/x86_64-linux -Fu. -FUlib/x86_64-linux -FE. -oproject1 -dLCL -dLCLgtk2
-#PARAMS = -MObjFPC -Scgi -Cg -O1 -g -Xg -XX -l -vewnhibq -Filib/$(LCL_PLATFORM) -Fu/usr/share/fpcsrc/3.0.4/packages/chm/src -Fu/usr/share/fpcsrc/3.0.4/rtl/$(ARCH)  -Fo/usr/lib/$(LCL_PLATFORM)-gnu/fpc/3.0.4/units/$(LCL_PLATFORM)/chm -Fu/usr/lib/$(LCL_PLATFORM)-gnu/fpc/3.0.4/units/$(LCL_PLATFORM)/chm -Fu/$(LCL_PLATFORM)/gtk2 -Fu/usr/lib/lazarus/2.0.0/lcl/units/$(LCL_PLATFORM)/gtk2 -Fu/usr/lib/lazarus/2.0.0/lcl/units/$(LCL_PLATFORM) -Fu/usr/lib/lazarus/2.0.0/components/lazutils/lib/$(LCL_PLATFORM) -Fu/usr/lib/lazarus/2.0.0/packager/units/$(LCL_PLATFORM) -Fu. -FUlib/$(LCL_PLATFORM) -FE. -oproject1 -dLCL -dLCLgtk2
-#PARAMS = -MObjFPC -Scgi -Cg -O1 -g -Xg -XX -l -vewnhibq -Filib/$(LCL_PLATFORM)  -Fu/usr/share/fpcsrc/3.0.4/rtl/$(ARCH) -Fi/usr/lib/$(LCL_PLATFORM)-gnu/fpc/3.0.4/units/$(LCL_PLATFORM)/chm -Fo/usr/lib/$(LCL_PLATFORM)-gnu/fpc/3.0.4/units/$(LCL_PLATFORM)/chm -Fu/usr/lib/$(LCL_PLATFORM)-gnu/fpc/3.0.4/units/$(LCL_PLATFORM)/chm -Fu/$(LCL_PLATFORM)/gtk2 -Fu/usr/lib/lazarus/2.0.0/lcl/units/$(LCL_PLATFORM)/gtk2 -Fu/usr/lib/lazarus/2.0.0/lcl/units/$(LCL_PLATFORM) -Fu/usr/lib/lazarus/2.0.0/components/lazutils/lib/$(LCL_PLATFORM) -Fu/usr/lib/lazarus/2.0.0/packager/units/$(LCL_PLATFORM) -Fu. -FUlib/$(LCL_PLATFORM) -FE. -oproject1 -dLCL -dLCLgtk2
+OUTFILE = photolightmeter
+FPC = fpc
 
-PARAMS = -MObjFPC -Scgi -Cg -O1 -g -Xg -XX -l -vewnhibq -FD/usr/bin -Fi/usr/lib/lazarus/$(LAZVER)/lcl/nonwin32 -Fu/usr/lib/lazarus/$(LAZVER)/lcl/nonwin32 -Fi/usr/lib/lazarus/$(LAZVER)/lcl/forms -Fu/usr/lib/lazarus/$(LAZVER)/lcl/forms -Fi/usr/lib/lazarus/$(LAZVER)/lcl/interfaces/gtk2 -Fu/usr/lib/lazarus/$(LAZVER)/lcl/interfaces/gtk2 -Fi/usr/lib/lazarus/$(LAZVER)/lcl/widgetset -Fu/usr/lib/lazarus/$(LAZVER)/lcl/widgetset -Fi/usr/lib/lazarus/$(LAZVER)/lcl -Fu/usr/lib/lazarus/$(LAZVER)/lcl -Fi/usr/lib/lazarus/$(LAZVER) -Fu/usr/lib/lazarus/$(LAZVER) -Fi/usr/lib/lazarus/$(LAZVER)/lcl/include -Fu/usr/lib/lazarus/$(LAZVER)/lcl/include -Fi/usr/share/fpcsrc/3.2.0/packages/chm -Fu/usr/share/fpcsrc/3.2.0/packages/chm -Fi/usr/share/fpcsrc/3.2.0/packages/chm/src -Fu/usr/share/fpcsrc/3.2.0/packages/chm/src -Filib/$(ARCH)-linux -Fu/usr/lib/lazarus/$(LAZVER)/lcl/units/$(ARCH)-linux/gtk2 -Fu/usr/lib/lazarus/$(LAZVER)/lcl/units/$(ARCH)-linux -Fu/usr/lib/lazarus/$(LAZVER)/components/lazutils/lib/$(ARCH)-linux -Fu/usr/lib/lazarus/$(LAZVER)/packager/units/$(ARCH)-linux -Fu. -Fulib/x86_64-linux/ -FE. -o./project1 -dLCL -dLCLgtk2
-
-#PARAMS =  $(PROJECT) -Xs -Xg -XX -MObjFPC -Scgi -O1 -gl -WG -vewnhi -l -Fu$(LAZARUS)/lcl/units/$(ARCH)/ -Fu$(LAZARUS)/lcl/units/$(ARCH)/gtk2/ -Fu$(LAZARUS)/packager/units/$(ARCH)/ -Fu. -o$(OUTFILE) -dLCL -dLCLgtk2
+PARAMS = $(PROJECT) -FU/tmp -Xs -Xg -MObjFPC -Scgi -O1 -gl -vewnhi -l \
+	-Fu$(LAZARUS)/components/lazutils \
+	-Fu$(LAZARUS)/lcl/units/$(ARCH)/ \
+	-Fu$(LAZARUS)/lcl/units/$(ARCH)/gtk2/ \
+	-Fu$(LAZARUS)/packager/units/$(ARCH)/ \
+	-Fu. -o$(OUTFILE) -dLCL -dLCLgtk2
 
 all:
-	    echo $(ARCH)
-	    $(FPC) $(PARAMS) $(PROJECT)
-	    #mkdir /tmp/.lazarus
-	    #/usr/bin/lazbuild --verbose-pkgsearch --verbose -B -r --primary-config-path=/tmp/.lazarus project1.lpr
-	    #rm -rf /tmp/.lazarus 
+	$(FPC) $(PARAMS)
 
 clean:
-	    rm *.o
-	    rm *.ppu
-	    rm *.dbg
-	    rm -rf /tmp/.lazarus
+	rm -f *.o *.ppu *.dbg $(OUTFILE)
+	rm -rf /tmp/.lazarus
+
 install:
-	    cp lightmeter.png /usr/share/pixmaps/
-	    cp lightmeter.desktop /usr/share/applications/
-	    mkdir -p /opt/photolightmeter/bin
-	    cp project1 /opt/photolightmeter/bin/photolightmeter
+	install -D -m 0644 lightmeter.png /usr/share/pixmaps/lightmeter.png
+	install -D -m 0644 lightmeter.desktop /usr/share/applications/hildon/lightmeter.desktop
+	install -D -m 0755 $(OUTFILE) /usr/bin/photolightmeter
 
 install_hildon:
-	    mkdir -p $(CURDIR)/debian/photolightmeter/usr/share/pixmaps
-	    cp lightmeter.png $(CURDIR)/debian/photolightmeter/usr/share/pixmaps/
-	    mkdir -p $(CURDIR)/debian/photolightmeter/usr/share/applications/hildon
-	    cp lightmeter.desktop $(CURDIR)/debian/photolightmeter/usr/share/applications/hildon/
-	    mkdir -p $(CURDIR)/debian/photolightmeter/opt/photolightmeter/bin
-	    cp project1 $(CURDIR)/debian/photolightmeter/opt/photolightmeter/bin/photolightmeter
+	install -D -m 0644 lightmeter.png $(CURDIR)/debian/photolightmeter/usr/share/pixmaps/lightmeter.png
+	install -D -m 0644 lightmeter.desktop $(CURDIR)/debian/photolightmeter/usr/share/applications/hildon/lightmeter.desktop
+	install -D -m 0755 $(OUTFILE) $(CURDIR)/debian/photolightmeter/usr/bin/photolightmeter
 
-uninstall:	
-	    rm -rf /opt/photolightmeter
-	    rm /usr/share/pixmaps/lightmeter.png
-	    rm /usr/share/applications/lightmeter.desktop
-	    
- 
-
-
- 
-
+uninstall:
+	rm -f /usr/share/pixmaps/lightmeter.png
+	rm -f /usr/share/applications/hildon/lightmeter.desktop
+	rm -rf /opt/photolightmeter
 
