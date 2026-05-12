@@ -2,9 +2,10 @@
 Encoding=UTF-8
 Name=Light Meter
 Comment=Calculate shutter and aperture settings
-Exec=/opt/photolightmeter/bin/photolightmeter
+Exec=/usr/bin/photolightmeter
 Icon=lightmeter
 Terminal=false
-X-MultipleArgs=false
 Type=Application
+Categories=Graphics;
 X-Osso-Type=application/x-executable
+

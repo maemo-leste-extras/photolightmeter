@@ -1,3 +1,9 @@
+photolightmeter (2.0.3-1+leste1)  unstable; urgency=low
+
+  * Hildon desktop file fix.
+
+ -- norayr chilingarian <norayr@arnet.am>  Tue, 12 May 2026 17:16:00 +0400
+
 photolightmeter (2.0.2-1+leste1)  unstable; urgency=low
 
   * Excalibur.
